@@ -1,0 +1,9 @@
+files that were changed:
+
+1. ~/linux-4.15.18-custom/include/linux/sched.h
+2. ~/linux-4.15.18-custom/include/linux/init_task.h
+3. ~/linux-4.15.18-custom/include/linux/syscalls.h
+
+4. ~/linux-4.15.18-custom/arch/x86/entry/syscalls/syscall_64.tbl
+
+5. ~/linux-4.15.18-custom/kernel/hw2.c
