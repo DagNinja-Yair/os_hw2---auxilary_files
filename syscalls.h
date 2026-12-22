@@ -948,9 +948,9 @@ asmlinkage long sys_set_rank(pid_t pid, int rank); /* syscall 7.1 */
 
 asmlinkage long sys_get_rank(pid_t pid); /* syscall 7.2 */
 
-asmlinkage long count_subtree_rank(pid_t pid, int min_rank); /* syscall 7.3 */
+asmlinkage long sys_count_subtree_rank(pid_t pid, int min_rank); /* syscall 7.3 */
 
-asmlinkage long get_nearest_superior(void) /* syscall 7.4 */
+asmlinkage long sys_get_nearest_superior(void); /* syscall 7.4 */
 
 /* end */
 #endif

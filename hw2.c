@@ -8,7 +8,7 @@
 
 // helper function 
 
-task_struct* _get_task(pid_t pid) {
+struct task_struct* _get_task(pid_t pid) {
 	
 	struct task_struct *target;
 	
@@ -25,7 +25,7 @@ task_struct* _get_task(pid_t pid) {
 	}
 	return target;
 }
-
+long _count_subtree_rank_recursive(struct task_struct* root, int min_rank);
 
 asmlinkage long sys_hello(void) {
 	printk("Hello, World!\n");
@@ -105,8 +105,9 @@ asmlinkage long sys_get_rank(pid_t pid)
 
 }
 
-long _count_subtree_rank_recursive(task_struct* root, int min_rank)
+long _count_subtree_rank_recursive(struct task_struct* root, int min_rank)
 {
+	struct task_struct* child;
 	long count = 0;
 	// assumes we have valid task_struct
 	
@@ -119,18 +120,18 @@ long _count_subtree_rank_recursive(task_struct* root, int min_rank)
 		count++;
 	}
 	// loop over children: for each child, recurse
-	struct task_struct* child;
 	
-	list_for_each_entry (child, root->children, sibling) {
+	list_for_each_entry (child, &(root->children), sibling) {
 		count += _count_subtree_rank_recursive(child, min_rank);
 	}
 	
 	return count;
 }
 
-asmlinkage long count_subtree_rank(pid_t pid, int min_rank) 
+asmlinkage long sys_count_subtree_rank(pid_t pid, int min_rank) 
 {
 	struct task_struct *root;
+	long count = 0;
 	
 	if (pid < 0 || min_rank < 0 || min_rank > 3) {
 		return -EINVAL;
@@ -141,12 +142,12 @@ asmlinkage long count_subtree_rank(pid_t pid, int min_rank)
 		return -ESRCH;
 	
 	rcu_read_lock();
-	long count = _count_subtree_rank_recursive(root, min_rank);
+	count = _count_subtree_rank_recursive(root, min_rank);
 	rcu_read_unlock();
 	return count;
 }
 
-asmlinkage long get_nearest_superior(void) {
+asmlinkage long sys_get_nearest_superior(void) {
 	
 	int cur_rank = current->rank;
 	struct task_struct* cur_parent = current->parent;
