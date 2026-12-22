@@ -7,3 +7,5 @@ files that were changed:
 4. ~/linux-4.15.18-custom/arch/x86/entry/syscalls/syscall_64.tbl
 
 5. ~/linux-4.15.18-custom/kernel/hw2.c
+
+6. ~/linux-4.15.18-custom/kernel/signal.c
